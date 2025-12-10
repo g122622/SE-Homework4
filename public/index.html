@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绘画作品版权登记系统</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>绘画作品版权登记系统</h1>
+        </header>
+        
+        <main>
+            <section class="registration-form">
+                <h2>版权登记</h2>
+                <form id="registrationForm" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="title">作品标题 *</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="author">作者 *</label>
+                        <input type="text" id="author" name="author" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="artworkType">作品类型 *</label>
+                        <select id="artworkType" name="artworkType" required>
+                            <option value="">请选择作品类型</option>
+                            <option value="油画">油画</option>
+                            <option value="水彩画">水彩画</option>
+                            <option value="素描">素描</option>
+                            <option value="版画">版画</option>
+                            <option value="国画">国画</option>
+                            <option value="数字艺术">数字艺术</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="painting">上传绘画作品 *</label>
+                        <input type="file" id="painting" name="painting" accept="image/*" required>
+                        <small>支持常见图像格式，文件大小不超过10MB，分辨率至少800*600像素</small>
+                    </div>
+                    
+                    <button type="submit">提交登记</button>
+                </form>
+                
+                <div id="result" class="result-message" style="display: none;"></div>
+            </section>
+            
+            <section class="registered-paintings">
+                <h2>已登记作品</h2>
+                <div id="paintingsList">
+                    <!-- 已登记的作品将在这里显示 -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="/js/main.js"></script>
+</body>
+</html>
